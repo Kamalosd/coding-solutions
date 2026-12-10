@@ -1,4 +1,4 @@
-# Employee Names
+# Employee Salaries
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -25,13 +25,16 @@ where _employee\_id_ is an employee's ID number, _name_ is their name, _months_ 
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T17:04:02.274Z  
+**Submitted:** 2026-12-10T17:44:15.521Z  
 
 ```sql
 /*
 Enter your query here.
 */
-SELECT name from employee ORDER by name;
+/*
+Enter your query here.
+*/
+SELECT name from employee where salary>2000 and months<10 ORDER by employee_id;
 
 ```
 
