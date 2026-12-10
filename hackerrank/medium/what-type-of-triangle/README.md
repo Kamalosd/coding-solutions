@@ -30,19 +30,20 @@ Each row in the table denotes the lengths of each of a triangle's three sides.
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T18:18:26.073Z  
+**Submitted:** 2026-12-10T18:39:03.911Z  
 
 ```sql
-/*
-Enter your query here.
-*/
-SELECT CASE
-WHEN A + B <= C OR B + C <= A OR A + C <= B THEN 'Not A Triangle'
-WHEN A = B AND B = C THEN 'Equilateral'
-WHEN A = B OR B = C OR A = C THEN 'Isosceles'
-ELSE 'Scalene'
-END
-FROM TRIANGLES;
+SELECT 
+case
+WHEN A+B<=C OR B+C<=A OR C+A<=B THEN 'Not A Triangle'
+when A=B AND B=C THEN 'Equilateral'
+
+WHEN A=B OR B=C OR C=A THEN 'Isosceles'
+
+
+ ELSE 'Scalene'
+
+end FROM TRIANGLES;
 
 ```
 
