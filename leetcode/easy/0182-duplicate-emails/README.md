@@ -53,14 +53,14 @@ Explanation: a@b.com is repeated two times.
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 369 ms (beats 68.44%)  
+**Runtime:** 346 ms (beats 76.29%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-14T08:53:17.074Z  
+**Submitted:** 2026-12-14T08:54:55.397Z  
 
 ```sql
 # Write your MySQL query statement below
 
-SELECT Email FROM Person GROUP BY Email HAVING COUNT(Email) > 1;
+SELECT lower( Email) as email FROM Person GROUP BY Email HAVING COUNT(Email) > 1;
 ```
 
 ---
