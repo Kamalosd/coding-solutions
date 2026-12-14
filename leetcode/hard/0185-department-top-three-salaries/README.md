@@ -105,15 +105,15 @@ In the Sales department:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 1890 ms (beats 7.20%)  
+**Runtime:** 812 ms (beats 87.31%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-14T18:54:28.018Z  
+**Submitted:** 2026-12-14T19:00:52.578Z  
 
 ```sql
 SELECT d.name AS Department, e.name AS Employee, e.salary AS salary
 FROM (
   SELECT *, DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC) AS rnk
-  FROM Employee
+  FROM Employee e
 ) e
 JOIN Department d ON e.departmentId = d.id
 WHERE e.rnk <= 3;
