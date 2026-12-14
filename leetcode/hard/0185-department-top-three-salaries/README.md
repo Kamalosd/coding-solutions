@@ -105,20 +105,18 @@ In the Sales department:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 142 ms  
-**Memory:** 0B  
-**Submitted:** 2026-12-14T17:45:08.453Z  
+**Runtime:** 1890 ms (beats 7.20%)  
+**Memory:** 0B (beats 100.00%)  
+**Submitted:** 2026-12-14T18:54:28.018Z  
 
 ```sql
-# Write your MySQL query statement below
 SELECT d.name AS Department, e.name AS Employee, e.salary AS salary
-FROM Employee e
-JOIN Department d ON e.departmentId = d.id
-WHERE (e.departmentId, e.salary) IN (
-  SELECT departmentId, MAX(salary)
+FROM (
+  SELECT *, DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC) AS rnk
   FROM Employee
-  GROUP BY departmentId
-);
+) e
+JOIN Department d ON e.departmentId = d.id
+WHERE e.rnk <= 3;
 ```
 
 ---
