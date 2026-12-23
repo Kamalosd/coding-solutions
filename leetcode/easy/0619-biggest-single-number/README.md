@@ -84,13 +84,18 @@ Explanation: There are no single numbers in the input table so we return null.
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 376 ms (beats 75.44%)  
+**Runtime:** 381 ms (beats 72.82%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-23T22:28:46.442Z  
+**Submitted:** 2026-12-23T22:38:23.222Z  
 
 ```sql
-# Write your MySQL query statement below
-select max(num)as num from MyNumbers  where num not in (select * from MyNumbers group by(num) having count(num)>1)
+SELECT MAX(num) AS num
+FROM (
+    SELECT num
+    FROM MyNumbers
+    GROUP BY num
+    HAVING COUNT(num) = 1
+) AS single_numbers;
 ```
 
 ---
