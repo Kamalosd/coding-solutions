@@ -8,12 +8,12 @@ Table: `Employee`
 
 ```
 +--------------+---------+
-| Column Name  | Type    |
+| Column Name | Type |
 +--------------+---------+
-| id           | int     |
-| name         | varchar |
-| salary       | int     |
-| departmentId | int     |
+| id | int |
+| name | varchar |
+| salary | int |
+| departmentId | int |
 +--------------+---------+
 id is the primary key (column with unique values) for this table.
 departmentId is a foreign key (reference column) of the ID from the Department table.
@@ -27,10 +27,10 @@ Table: `Department`
 
 ```
 +-------------+---------+
-| Column Name | Type    |
+| Column Name | Type |
 +-------------+---------+
-| id          | int     |
-| name        | varchar |
+| id | int |
+| name | varchar |
 +-------------+---------+
 id is the primary key (column with unique values) for this table.
 Each row of this table indicates the ID of a department and its name.
@@ -39,11 +39,11 @@ Each row of this table indicates the ID of a department and its name.
 
  
 
-A company's executives are interested in seeing who earns the most money in each of the company's departments. A  **high earner**  in a department is an employee who has a salary in the  **top three unique**  salaries for that department.
+A company's executives are interested in seeing who earns the most money in each of the company's departments. A **high earner** in a department is an employee who has a salary in the **top three unique** salaries for that department.
 
-Write a solution to find the employees who are  **high earners**  in each of the departments.
+Write a solution to find the employees who are **high earners** in each of the departments.
 
-Return the result table  **in any order**.
+Return the result table **in any order**.
 
 The result format is in the following example.
 
@@ -55,33 +55,33 @@ The result format is in the following example.
 Input: 
 Employee table:
 +----+-------+--------+--------------+
-| id | name  | salary | departmentId |
+| id | name | salary | departmentId |
 +----+-------+--------+--------------+
-| 1  | Joe   | 85000  | 1            |
-| 2  | Henry | 80000  | 2            |
-| 3  | Sam   | 60000  | 2            |
-| 4  | Max   | 90000  | 1            |
-| 5  | Janet | 69000  | 1            |
-| 6  | Randy | 85000  | 1            |
-| 7  | Will  | 70000  | 1            |
+| 1 | Joe | 85000 | 1 |
+| 2 | Henry | 80000 | 2 |
+| 3 | Sam | 60000 | 2 |
+| 4 | Max | 90000 | 1 |
+| 5 | Janet | 69000 | 1 |
+| 6 | Randy | 85000 | 1 |
+| 7 | Will | 70000 | 1 |
 +----+-------+--------+--------------+
 Department table:
 +----+-------+
-| id | name  |
+| id | name |
 +----+-------+
-| 1  | IT    |
-| 2  | Sales |
+| 1 | IT |
+| 2 | Sales |
 +----+-------+
 Output: 
 +------------+----------+--------+
 | Department | Employee | Salary |
 +------------+----------+--------+
-| IT         | Max      | 90000  |
-| IT         | Joe      | 85000  |
-| IT         | Randy    | 85000  |
-| IT         | Will     | 70000  |
-| Sales      | Henry    | 80000  |
-| Sales      | Sam      | 60000  |
+| IT | Max | 90000 |
+| IT | Joe | 85000 |
+| IT | Randy | 85000 |
+| IT | Will | 70000 |
+| Sales | Henry | 80000 |
+| Sales | Sam | 60000 |
 +------------+----------+--------+
 Explanation: 
 In the IT department:
@@ -100,21 +100,21 @@ In the Sales department:
 
  **Constraints:** 
 
-- There are no employees with the exact same name, salary and department.
+- There are no employees with the **exact** same name, salary *and* department.
 
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 812 ms (beats 87.31%)  
+**Runtime:** 767 ms (beats 89.52%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-14T19:00:52.578Z  
+**Submitted:** 2026-12-23T21:21:54.334Z  
 
 ```sql
 SELECT d.name AS Department, e.name AS Employee, e.salary AS salary
 FROM (
   SELECT *, DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC) AS rnk
   FROM Employee e
-) e
+) as e
 JOIN Department d ON e.departmentId = d.id
 WHERE e.rnk <= 3;
 ```
