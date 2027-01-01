@@ -59,16 +59,16 @@ Output:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 276 ms (beats 97.61%)  
+**Runtime:** 309 ms (beats 72.75%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-30T18:06:30.484Z  
+**Submitted:** 2027-01-01T11:51:04.536Z  
 
 ```sql
 # Write your MySQL query statement below
 SELECT e.name
 FROM Employee e
 JOIN Employee m
-ON e.id = m.managerId
+ON   m.managerId=e.id
 GROUP BY e.id, e.name
 HAVING COUNT(m.id) >= 5;
 ```
